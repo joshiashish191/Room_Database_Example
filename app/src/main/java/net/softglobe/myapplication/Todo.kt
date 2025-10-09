@@ -4,8 +4,8 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity
-data class User(
-    @PrimaryKey
-    val email : String,
-    val name : String
+data class Todo(
+    val task : String,
+    @PrimaryKey(autoGenerate = true)
+    val id : Int? = null
 )
