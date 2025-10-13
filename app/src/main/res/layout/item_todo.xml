@@ -12,24 +12,22 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_margin="8dp">
+            <CheckBox
+                android:id="@+id/chkbox_completed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/title"
+                app:layout_constraintBottom_toBottomOf="@id/title"/>
             <TextView
-                android:id="@+id/task"
+                android:id="@+id/title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/btn_delete"
-                tools:text="Wash the dishes"
-                android:textSize="25sp" />
-
-            <ImageView
-                android:id="@+id/btn_delete"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/icon_delete"
+                app:layout_constraintStart_toEndOf="@id/chkbox_completed"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/task"
-                app:layout_constraintBottom_toBottomOf="@id/task" />
+                tools:text="laboriosam mollitia et enim quasi adipisci quia provident illum"
+                android:textSize="25sp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView

@@ -8,14 +8,12 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import net.softglobe.myapplication.databinding.ItemTodoBinding
 
-class TodoListAdapter(val onDeleteClicked : (id : Int) -> Unit) : ListAdapter<Todo, TodoListAdapter.ViewHolder>(TodoDiffUtils()) {
+class TodoListAdapter : ListAdapter<Todo, TodoListAdapter.ViewHolder>(TodoDiffUtils()) {
 
     inner class ViewHolder(private val binding : ItemTodoBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(todo: Todo) {
-            binding.task.setText(todo.task)
-            binding.btnDelete.setOnClickListener {
-                onDeleteClicked(todo.id!!)
-            }
+            binding.title.setText(todo.title)
+            binding.chkboxCompleted.isChecked = todo.completed
         }
     }
 
@@ -49,6 +47,5 @@ class TodoListAdapter(val onDeleteClicked : (id : Int) -> Unit) : ListAdapter<To
         ): Boolean {
             return oldItem == newItem
         }
-
     }
 }
